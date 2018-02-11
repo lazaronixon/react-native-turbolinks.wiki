@@ -12,7 +12,7 @@ export default class App extends Component {
   componentDidMount() {
     Turbolinks.addEventListener('turbolinksVisit', this.handleVisit)
     Turbolinks.addEventListener('turbolinksError', this.handleError)
-    Turbolinks.setTabBar({routes: [{tabTitle: 'App', title: 'Home', url: baseUrl}, {tabTitle: 'One', url: baseUrl + '/one'}, {tabTitle: 'Two', component: 'NumbersView'}]})
+    Turbolinks.setTabBar({routes: [{tabTitle: 'App', title: 'Home', url: baseUrl}, {tabTitle: 'One', url: baseUrl + '/one'}, {tabTitle: 'Two', title: 'Numbers', component: 'NumbersView'}]})
   }
 
   handleVisit = (data) => {
