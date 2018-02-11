@@ -5,7 +5,7 @@ This Wiki show you how to implement a simple TabBar app.
 import React, { Component } from 'react'
 import Turbolinks from 'react-native-turbolinks'
 
-const baseUrl = 'http://192.168.0.107:9292'
+const baseUrl = 'http://MYIP:9292'
 
 export default class App extends Component {
 
