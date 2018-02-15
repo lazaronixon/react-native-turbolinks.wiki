@@ -98,7 +98,6 @@ class PostsController < ApplicationController
 
     respond_to do |format|
       if @post.save
-        @post.image.attach(params[:post][:image]) if params[:post][:image]
         format.any(:html, :js) { redirect_to @post, notice: 'Post was successfully created.' }
         format.json { render :show, status: :created, location: @post }
       else
@@ -111,7 +110,6 @@ class PostsController < ApplicationController
   def update
     respond_to do |format|
       if @post.update(post_params)
-        @post.image.attach(params[:post][:image]) if params[:post][:image]
         format.any(:html, :js) { redirect_to @post, notice: 'Post was successfully updated.' }
         format.json { render :show, status: :ok, location: @post }
       else
