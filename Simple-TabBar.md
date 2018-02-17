@@ -19,9 +19,9 @@ export default class App extends Component {
     Turbolinks.visit({url: data.url, action: data.action})
   }
 
-  handleError = (data) => {
-    //Turbolinks.replaceTabWith(data.tabIndex, {component: 'ErrorView'})
+  handleError = (data) => {    
     alert(data.description)
+    //Turbolinks.replaceTabWith(data.tabIndex, {component: 'ErrorView'})
   }
 
   render() {
