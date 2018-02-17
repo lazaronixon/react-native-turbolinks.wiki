@@ -20,6 +20,7 @@ export default class App extends Component {
   }
 
   handleError = (data) => {
+    //Turbolinks.replaceTabWith(data.tabIndex, {component: 'ErrorView'})
     alert(data.description)
   }
 
