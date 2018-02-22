@@ -13,7 +13,7 @@ export default class App extends Component {
     Turbolinks.addEventListener('turbolinksVisit', this.handleVisit)
     Turbolinks.addEventListener('turbolinksError', this.handleError)
     Turbolinks.addEventListener('turbolinksActionPress', this.handleActionPress)
-    Turbolinks.visit({url: baseUrl, actions: [{id: 0, title: 'Page One'}, {id: 1, title: 'Page Two'}]})
+    Turbolinks.visit({url: baseUrl, actions: [{id: 0, title: 'Page One'}, {id: 1, title: 'Page Two'}]}, true)
   }
 
   handleVisit = (data) => {
