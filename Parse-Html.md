@@ -21,7 +21,7 @@ export default class App extends Component {
     Turbolinks.addEventListener('turbolinksVisit', this.handleVisit)
     Turbolinks.addEventListener('turbolinksError', this.handleError)
     Turbolinks.addEventListener('turbolinksVisitCompleted', this.handleVisitCompleted)
-    Turbolinks.visit({url: 'http://MYIP:9292'})
+    Turbolinks.visit({url: 'http://MYIP:9292'}, true)
   }
 
   handleVisit = (data) => {
