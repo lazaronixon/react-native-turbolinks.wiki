@@ -22,7 +22,7 @@ export default class App extends Component {
 
     Turbolinks.addEventListener('turbolinksVisit', this.handleVisit)
     Turbolinks.addEventListener('turbolinksError', this.handleError)
-    Turbolinks.visit({url: 'http://MYIP:9292', leftButtonIcon: this.state.cogIcon})
+    Turbolinks.visit({url: 'http://MYIP:9292', leftButtonIcon: this.state.cogIcon}, true)
   }
 
   handleVisit = (data) => {
