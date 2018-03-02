@@ -6,9 +6,6 @@ $ npm install react-native-vector-icons --save
 $ react-native link
 ```
 
-### Warning
-React Native Vector Icons has a [issue](https://github.com/oblador/react-native-vector-icons/issues/626) with React Native ^0.52.0. So change your version to 0.51.0
-
 ## Basic Usage
 ```javascript
 import React, { Component } from 'react'
