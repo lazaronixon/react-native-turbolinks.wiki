@@ -28,7 +28,7 @@ On rails create file `app/lib/custom_failure.rb`
 ```
 
 ## Step-3
-And add the following in config/initializers/devise.rb:
+And add the following in `config/initializers/devise.rb`:
 ```ruby
   config.warden do |manager|
     manager.failure_app = CustomFailure
