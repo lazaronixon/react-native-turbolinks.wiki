@@ -1,4 +1,4 @@
-This Wiki show you how to use React Native Turbolinks integrated with [React Native Form Sheet](https://github.com/plataformatec/devise).
+This Wiki show you how to use React Native Turbolinks integrated with [Devise](https://github.com/plataformatec/devise).
 
 ### How to respond with 401 for an APP request ?
 By default devise will repond a unauthenticated request with a redirect(302) for html requests, but we need made it respond with a 401 status.
