@@ -18,7 +18,8 @@ On rails create file `app/lib/custom_failure.rb`
 class CustomFailure < Devise::FailureApp
   def respond
     is_mobile = request.user_agent.end_with?('SigWebMobile')
-    if http_auth? || is_mobile
+    is_not_sign_in = request.original_url != new_user_session_url
+    if http_auth? || (is_mobile && is_not_sign_in)
       http_auth
     elsif warden_options[:recall]
       recall
