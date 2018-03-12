@@ -15,16 +15,18 @@ Set a user-agent to APP.
 ## Step-2
 On rails create file `app/lib/custom_failure.rb`
 ```ruby
-  class CustomFailure < Devise::FailureApp
-    # You need to override respond to eliminate recall
-    def respond
-      if http_auth? || request.user_agent.include?('APPMobile')
-        http_auth
-      else
-        redirect
-      end
+class CustomFailure < Devise::FailureApp
+  def respond
+    is_mobile = request.user_agent.end_with?('SigWebMobile')
+    if http_auth? || is_mobile
+      http_auth
+    elsif warden_options[:recall]
+      recall
+    else
+      redirect
     end
   end
+end
 ```
 
 ## Step-3
