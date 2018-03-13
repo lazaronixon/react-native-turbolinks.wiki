@@ -43,7 +43,7 @@ And add the following in `config/initializers/devise.rb`:
 ## AuthenticationView Example
 ```javascript
 import React, { Component } from 'react'
-import { WebView, View } from 'react-native'
+import { WebView, StatusBar, View } from 'react-native'
 import Turbolinks from 'react-native-turbolinks'
 import Constants from './../Constants';
 
@@ -52,9 +52,10 @@ const signInUrl = Constants.baseUrl + '/users/sign_in'
 export default class AuthenticationView extends Component {
 
   handleShouldStartLoadWithRequest = (navState) => {
-    if (navState.url == signInUrl) { return true }
-    Turbolinks.dismiss()
+    if (navState.url == signInUrl) return true
+    setTimeout(() => { StatusBar.setBarStyle('default') }, 800)
     setTimeout(() => { Turbolinks.reloadSession() }, 900)
+    Turbolinks.dismiss()
     return false
   }
 
@@ -86,8 +87,9 @@ export default class ProfileView extends Component {
 
   render() {
     return (
-      <NavigatorIOS initialRoute={{component: MyScene, title: 'Perfil'}}
-                    leftButtonTitle="Fechar"
+      <NavigatorIOS initialRoute={{component: MyScene, title: 'Profile'}}
+                    tintColor={Constants.primaryColor}
+                    leftButtonTitle="Done"
                     onLeftButtonPress={() => Turbolinks.dismiss()}
                     style={{flex: 1}}/>
     )
@@ -99,13 +101,9 @@ class MyScene extends Component {
   handleShouldStartLoadWithRequest = (navState) => {
     if (navState.url == profileUrl) return true
     if (navState.url == logoutUrl) return true
-    if (navState.url == baseUrl) {
-      Turbolinks.dismiss()
-      setTimeout(() => Turbolinks.reloadSession(), 800)
-    } else {
-      Turbolinks.dismiss()
-      setTimeout(() => Turbolinks.visit({url: navState.url}), 800)
-    }
+    if (navState.url == baseUrl) setTimeout(() => Turbolinks.reloadSession(), 800)
+    if (navState.url != baseUrl) setTimeout(() => Turbolinks.visit({url: navState.url}), 800)
+    Turbolinks.dismiss()
     return false
   }
 
