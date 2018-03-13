@@ -43,7 +43,7 @@ And add the following in `config/initializers/devise.rb`:
 ## AuthenticationView Example
 ```javascript
 import React, { Component } from 'react'
-import { WebView, StatusBar, View, StyleSheet } from 'react-native'
+import { WebView, View } from 'react-native'
 import Turbolinks from 'react-native-turbolinks'
 import Constants from './../Constants';
 
@@ -62,10 +62,60 @@ export default class AuthenticationView extends Component {
     return (
         <View style={{ flex: 1, backgroundColor: Constants.bgColor }} >
           <WebView style={{backgroundColor: 'transparent'}}
-                   bounces={false}
                    source={{uri: signInUrl}}
                    userAgent={Constants.userAgent}
                    onShouldStartLoadWithRequest={this.handleShouldStartLoadWithRequest}/>
+        </View>
+    )
+  }
+}
+```
+
+## ProfileView Example
+```javascript
+import React, { Component } from 'react'
+import { NavigatorIOS, WebView, View } from 'react-native'
+import Turbolinks from 'react-native-turbolinks'
+import Constants from './../Constants';
+
+const baseUrl = Constants.baseUrl + '/'
+const profileUrl = Constants.baseUrl + '/users/profile'
+const logoutUrl = Constants.baseUrl + '/users/sign_out'
+
+export default class ProfileView extends Component {
+
+  render() {
+    return (
+      <NavigatorIOS initialRoute={{component: MyScene, title: 'Perfil'}}
+                    leftButtonTitle="Fechar"
+                    onLeftButtonPress={() => Turbolinks.dismiss()}
+                    style={{flex: 1}}/>
+    )
+  }
+}
+
+class MyScene extends Component {
+
+  handleShouldStartLoadWithRequest = (navState) => {
+    if (navState.url == profileUrl) return true
+    if (navState.url == logoutUrl) return true
+    if (navState.url == baseUrl) {
+      Turbolinks.dismiss()
+      setTimeout(() => Turbolinks.reloadSession(), 800)
+    } else {
+      Turbolinks.dismiss()
+      setTimeout(() => Turbolinks.visit({url: navState.url}), 800)
+    }
+    return false
+  }
+
+  render() {
+    return (
+        <View style={{ flex: 1, backgroundColor: Constants.bgColor }} >
+        <WebView style={{backgroundColor: 'transparent'}}
+                 source={{uri: profileUrl}}
+                 userAgent={Constants.userAgent}
+                 onShouldStartLoadWithRequest={this.handleShouldStartLoadWithRequest}/>
         </View>
     )
   }
