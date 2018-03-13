@@ -39,3 +39,35 @@ And add the following in `config/initializers/devise.rb`:
     manager.failure_app = CustomFailure
   end
 ```
+
+## AuthenticationView Example
+```javascript
+import React, { Component } from 'react'
+import { WebView, StatusBar, View, StyleSheet } from 'react-native'
+import Turbolinks from 'react-native-turbolinks'
+import Constants from './../Constants';
+
+const signInUrl = Constants.baseUrl + '/users/sign_in'
+
+export default class AuthenticationView extends Component {
+
+  handleShouldStartLoadWithRequest = (navState) => {
+    if (navState.url == signInUrl) { return true }
+    Turbolinks.dismiss()
+    setTimeout(() => { Turbolinks.reloadSession() }, 900)
+    return false
+  }
+
+  render() {
+    return (
+        <View style={{ flex: 1, backgroundColor: Constants.bgColor }} >
+          <WebView style={{backgroundColor: 'transparent'}}
+                   bounces={false}
+                   source={{uri: signInUrl}}
+                   userAgent={Constants.userAgent}
+                   onShouldStartLoadWithRequest={this.handleShouldStartLoadWithRequest}/>
+        </View>
+    )
+  }
+}
+```
