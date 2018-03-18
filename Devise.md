@@ -42,8 +42,8 @@ const signInUrl = Constants.baseUrl + '/users/sign_in'
 
 export default class AuthenticationView extends Component {
 
-  handleShouldStartLoadWithRequest = (navState) => {
-    if (navState.url == signInUrl) return true
+  handleLoadStart = (e) => {
+    if (e.nativeEvent.url == signInUrl) return true
     setTimeout(() => { StatusBar.setBarStyle('default') }, 800)
     setTimeout(() => { Turbolinks.reloadSession() }, 900)
     Turbolinks.dismiss()
@@ -56,7 +56,7 @@ export default class AuthenticationView extends Component {
           <WebView style={{backgroundColor: 'transparent'}}
                    source={{uri: signInUrl}}
                    userAgent={Constants.userAgent}
-                   onShouldStartLoadWithRequest={this.handleShouldStartLoadWithRequest}/>
+                   onLoadStart={this.handleLoadStart}/>
         </View>
     )
   }
@@ -89,11 +89,12 @@ export default class ProfileView extends Component {
 
 class MyScene extends Component {
 
-  handleShouldStartLoadWithRequest = (navState) => {
-    if (navState.url == profileUrl) return true
-    if (navState.url == logoutUrl) return true
-    if (navState.url == baseUrl) setTimeout(() => Turbolinks.reloadSession(), 800)
-    if (navState.url != baseUrl) setTimeout(() => Turbolinks.visit({url: navState.url}), 800)
+  handleLoadStart = (e) => {
+    let url = e.nativeEvent.url
+    if (url == profileUrl) return true
+    if (url == logoutUrl) return true
+    if (url == baseUrl) setTimeout(() => Turbolinks.reloadSession(), 800)
+    if (url != baseUrl) setTimeout(() => Turbolinks.visit({url: url}), 800)
     Turbolinks.dismiss()
     return false
   }
@@ -104,7 +105,7 @@ class MyScene extends Component {
         <WebView style={{backgroundColor: 'transparent'}}
                  source={{uri: profileUrl}}
                  userAgent={Constants.userAgent}
-                 onShouldStartLoadWithRequest={this.handleShouldStartLoadWithRequest}/>
+                 onLoadStart={this.handleLoadStart}/>
         </View>
     )
   }
