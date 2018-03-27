@@ -33,13 +33,15 @@ export default class App extends Component {
   }
 
   handleVisitCompleted = (data) => {
-    const $ = cheerio.load(data.source)
+    Turbolinks.evaluateJavaScript('document.documentElement.outerHTML').then((source) => {
+      const $ = cheerio.load(source)
 
-    let title = $('h1').first().text()
-    Turbolinks.renderTitle(title, null)
+      let title = $('h1').first().text()
+      Turbolinks.renderTitle(title, null)
 
-    let actions = $('a').map((i, el) => { return { id: i,  title: $(el).text() } }).get()
-    Turbolinks.renderActions(actions)
+      let actions = $('a').map((i, el) => { return { id: i,  title: $(el).text() } }).get()
+      Turbolinks.renderActions(actions)
+    })
   }
 
   render() {
