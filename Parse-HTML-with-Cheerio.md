@@ -7,6 +7,7 @@ $ npm install cheerio-without-node-native --save
 
 ### Warning
 Original cheeriojs doesn't work with react-native. You should use this [cheerio-without-node-native](https://github.com/oyyd/cheerio-without-node-native). 
+You can parse html executing functions on page too, without need this lib.
 
 ## Basic Usage
 ```javascript
