@@ -33,7 +33,8 @@ export default class App extends Component {
   }
 
   handleVisitCompleted = (data) => {
-    Turbolinks.evaluateJavaScript('document.documentElement.outerHTML').then((source) => {
+    const script = 'document.documentElement.outerHTML'
+    Turbolinks.evaluateJavaScript(script).then((source) => {
       const $ = cheerio.load(source)
 
       let title = $('h1').first().text()
