@@ -14,7 +14,7 @@ import Icon from 'react-native-vector-icons/FontAwesome'
 
 export default class App extends Component {
 
-  async componentDidMount() {
+  componentDidMount = async () => {
     this.setState({cogIcon: await Icon.getImageSource('cog', 20, 'blue')})
 
     Turbolinks.addEventListener('turbolinksVisit', this.handleVisit)
