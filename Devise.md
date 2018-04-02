@@ -8,10 +8,8 @@ On rails create file `app/lib/custom_failure.rb`
 ```ruby
 class CustomFailure < Devise::FailureApp
   def respond
-    is_not_sign_in = request.original_url != new_user_session_url
-    is_mobile = request.user_agent.end_with?('APPAgent')
-    if is_not_sign_in && is_mobile
-      http_auth
+    if mob_http_auth?
+      mob_http_auth
     elsif http_auth?
       http_auth
     elsif warden_options[:recall]
@@ -19,6 +17,19 @@ class CustomFailure < Devise::FailureApp
     else
       redirect
     end
+  end
+
+  def mob_http_auth?
+    is_new_session = request.original_url == new_user_session_url
+    is_mobile = request.user_agent.end_with?('APPAgent')
+    is_navigational_format? && is_mobile && !is_new_session
+  end
+
+  def mob_http_auth
+    renderer = ApplicationController.renderer
+    self.status = 401
+    self.content_type = request.format.to_s
+    self.response_body = renderer.render('layouts/custom_failure', layout: false)
   end
 end
 ```
@@ -29,6 +40,15 @@ And add the following in `config/initializers/devise.rb`:
   config.warden do |manager|
     manager.failure_app = CustomFailure
   end
+```
+
+## custom_failure.html.erb
+```erb
+<!DOCTYPE html>
+<html>
+  <head><%= javascript_include_tag 'turbolinks' %></head>
+  <body></body>
+</html>
 ```
 
 ## AuthenticationView Example
