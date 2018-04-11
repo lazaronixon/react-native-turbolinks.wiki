@@ -60,3 +60,6 @@ const styles = StyleSheet.create({
 ```javascript
 Turbolinks.setLoadingView('SkeletonView')
 ```
+
+### Resource
+http://blog.iamsuleiman.com/stop-using-loading-spinner-theres-something-better/
