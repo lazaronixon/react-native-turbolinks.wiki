@@ -25,7 +25,7 @@ export default class SkeletonView extends Component {
     this.setState({ dims: dimensions['window'] })
   };
 
-  widthPerc(value) { return ((this.state.dims.width * value) / 100) }
+  widthPerc(value) { return parseInt((this.state.dims.width * value) / 100) }
 
   render() {
     return (
@@ -48,7 +48,6 @@ export default class SkeletonView extends Component {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'flex-start',
     alignItems: 'center',
     backgroundColor: Constants.bgColor,
     paddingTop: Platform.OS === 'ios' ? 64 : 0,
