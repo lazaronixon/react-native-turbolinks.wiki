@@ -25,7 +25,7 @@ export default class App extends Component {
   componentDidMount() {
     Turbolinks.addEventListener('turbolinksVisit', this.handleVisit)
     Turbolinks.addEventListener('turbolinksError', this.handleError)
-    Turbolinks.visit({url: baseUrl}, true)
+    Turbolinks.startSingleScreenApp({url: baseUrl})
   }
 
   handleVisit = (data) => {
