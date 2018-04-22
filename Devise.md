@@ -113,7 +113,7 @@ class MyScene extends Component {
     let url = e.nativeEvent.url
     if (url == profileUrl) return true
     if (url == logoutUrl) return true
-    if (url == baseUrl) setTimeout(() => Turbolinks.reloadSession(true), 800)
+    if (url == baseUrl) setTimeout(() => Turbolinks.reloadSession(), 800)
     if (url != baseUrl) setTimeout(() => Turbolinks.visit({url: url}), 800)
     Turbolinks.dismiss()
     return false
