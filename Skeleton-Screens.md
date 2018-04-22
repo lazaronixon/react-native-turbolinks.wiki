@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
 
 ### Usage
 ```javascript
-Turbolinks.setLoadingView('SkeletonView')
+Turbolinks.startSingleScreenApp({ url: Constants.baseUrl }, { loadingView: 'SkeletonView' })
 ```
 
 ### Resource
