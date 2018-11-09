@@ -1,5 +1,10 @@
 This Wiki show you how to implement a simple TabBar app.
 
+### Install [react-navigation](https://reactnavigation.org)
+```
+$ npm install --save react-navigation
+```
+
 ## App.js
 ```javascript
 import React, { Component } from 'react'
