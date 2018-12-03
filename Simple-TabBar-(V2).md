@@ -1,6 +1,6 @@
 This Wiki show you how to implement a simple TabBar app.
 
-### Install [react-navigation](https://reactnavigation.org)
+### Install [react-native-tab-navigator](https://github.com/ptomasroos/react-native-tab-navigator)
 ```
 $ npm install react-native-tab-navigator --save
 ```
