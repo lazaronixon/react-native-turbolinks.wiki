@@ -2,7 +2,7 @@ This Wiki show you how to implement a simple TabBar app.
 
 ### Install [react-navigation](https://reactnavigation.org)
 ```
-$ npm install --save react-navigation
+$ npm install react-native-tab-navigator --save
 ```
 
 ## App.js
@@ -22,39 +22,54 @@ export default class App extends Component {
 
 ## TabbedView.js
 ```javascript
-import React, { Component } from 'react'
-import { View, Text, StyleSheet, Platform }from 'react-native'
-import { createBottomTabNavigator } from 'react-navigation';
+import React, {Component} from 'react';
+import {Platform, StyleSheet, Text, View} from 'react-native';
+import TabNavigator from 'react-native-tab-navigator';
+
+class Home extends Component {
+  render() {
+    return (
+      <View style={styles.container}>
+        <Text style={styles.welcome}>
+          Home
+        </Text>
+      </View>
+    )
+  }
+}
+
+class Profile extends Component {
+  render() {
+    return (
+      <View style={styles.container}>
+        <Text style={styles.welcome}>
+          Profile
+        </Text>
+      </View>
+    )
+  }
+}
 
 export default class TabbedView extends Component {
 
-  constructor(props) {
-    super(props)
-    this.BottomTabNavigator = createBottomTabNavigator({ Home: HomeScreen, Settings: SettingsScreen })
-  }
+  state = { selectedTab: 'home' };
 
-  render() {
-      var { BottomTabNavigator } = this
-      return <BottomTabNavigator detached={true} />
-  }
-}
-
-class HomeScreen extends React.Component {
   render() {
     return (
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-        <Text>Home!</Text>
-      </View>
-    );
-  }
-}
-
-class SettingsScreen extends React.Component {
-  render() {
-    return (
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-        <Text>Settings!</Text>
-      </View>
+      <TabNavigator style={styles.container}>
+        <TabNavigator.Item
+          selected={this.state.selectedTab === 'home'}
+          title="Home"
+          onPress={() => this.setState({selectedTab: 'home'})}>
+          <Home/>
+        </TabNavigator.Item>
+        <TabNavigator.Item
+          selected={this.state.selectedTab === 'profile'}
+          title="Profile"
+          onPress={() => this.setState({selectedTab: 'profile'})}>
+          <Profile/>
+        </TabNavigator.Item>
+      </TabNavigator>
     );
   }
 }
@@ -62,7 +77,14 @@ class SettingsScreen extends React.Component {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    paddingTop: Platform.OS === 'ios' ? 64 : 0,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#F5FCFF',
+  },
+  welcome: {
+    fontSize: 20,
+    textAlign: 'center',
+    margin: 10,
   }
-})
+});
 ```
