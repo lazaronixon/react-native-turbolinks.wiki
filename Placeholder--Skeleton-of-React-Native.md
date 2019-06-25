@@ -1,0 +1,1 @@
+https://github.com/tomzaku/react-native-shimmer-placeholder
