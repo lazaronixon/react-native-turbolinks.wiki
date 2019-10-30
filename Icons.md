@@ -12,11 +12,11 @@ import Icon from 'react-native-vector-icons/FontAwesome'
 export default class App extends Component {
 
   componentDidMount = async () => {
-    const cogIcon = await Icon.getImageSource('ios-cog', 30, 'blue')
+    await this.initializeIcons()
 
     Turbolinks.addEventListener('turbolinksVisit', this.handleVisit)
     Turbolinks.addEventListener('turbolinksError', this.handleError)
-    Turbolinks.startSingleScreenApp({url: 'http://MYIP:9292', leftButtonIcon: cogIcon})
+    Turbolinks.startSingleScreenApp({url: 'http://MYIP:9292', leftButtonIcon: this.cogIcon})
   }
 
   handleVisit = (data) => {
@@ -25,6 +25,14 @@ export default class App extends Component {
 
   handleError = (data) => {
     alert(data.description)
+  }
+
+  initializeIcons = async () => {
+    this.cogIcon     = await Icon.getImageSource('ios-cog', 30, 'blue')
+    this.homeIcon    = await Icon.getImageSource('ios-home', 30, 'blue')
+    this.infoIcon    = await Icon.getImageSource('ios-information-circle', 30, 'blue')
+    this.refreshIcon = await Icon.getImageSource('ios-refresh', 30, 'blue')
+    this.shareIcon   = await Icon.getImageSource('ios-share', 30, 'blue')
   }
 
   render() {
