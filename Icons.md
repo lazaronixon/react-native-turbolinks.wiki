@@ -28,11 +28,11 @@ export default class App extends Component {
   }
 
   initializeIcons = async () => {
-    this.cogIcon     = await Icon.getImageSource('ios-cog', 30, 'blue')
-    this.homeIcon    = await Icon.getImageSource('ios-home', 30, 'blue')
-    this.infoIcon    = await Icon.getImageSource('ios-information-circle', 30, 'blue')
-    this.refreshIcon = await Icon.getImageSource('ios-refresh', 30, 'blue')
-    this.shareIcon   = await Icon.getImageSource('ios-share', 30, 'blue')
+    this.cogIcon     = await Icon.getImageSource('ios-cog', 20, 'blue')
+    this.homeIcon    = await Icon.getImageSource('ios-home', 20, 'blue')
+    this.infoIcon    = await Icon.getImageSource('ios-information-circle', 20, 'blue')
+    this.refreshIcon = await Icon.getImageSource('ios-refresh', 20, 'blue')
+    this.shareIcon   = await Icon.getImageSource('ios-share', 20, 'blue')
   }
 
   render() {
