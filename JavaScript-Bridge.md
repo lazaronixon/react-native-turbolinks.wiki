@@ -24,7 +24,7 @@ export default class App extends Component {
       this.hasCalendar = data.hasCalendar
       this.startDate   = data.startDate
       this.endDate     = data.endDate
-      this.actions     = [...this.parseActions(data.actions), ...this.androidActions]
+      this.actions     = this.parseActions(data.actions)
       Turbolinks.renderTitle(data.title, data.subtitle)
       Turbolinks.renderActions(this.actions)
     }
@@ -32,6 +32,10 @@ export default class App extends Component {
 
   handleVisitCompleted = (data) => {
     Turbolinks.injectJavaScript('bridge.handleVisitCompleted()')
+  }
+
+  parseActions = (actions) => {
+    return actions.map((a) => { return {...this.availableActions[a.id], href: a.href} })
   }
 
   handleVisit = (data) => {
