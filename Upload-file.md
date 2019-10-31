@@ -108,7 +108,7 @@ export default class App extends Component {
         <td><%= article.text %></td>
         <td><%= link_to 'Show', article %></td>
         <td><%= link_to 'Edit', edit_article_path(article) %></td>
-        <td><%= link_to 'Upload', "articles/upload/#{article.id}" %></td>
+        <td><%= link_to 'Upload', "articles/#{article.id}/upload" %></td>
         <td><%= link_to 'Destroy', article, method: :delete, data: { confirm: 'Are you sure?', remote: true } %></td>
       </tr>
     <% end %>
