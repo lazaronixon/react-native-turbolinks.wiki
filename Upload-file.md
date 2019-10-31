@@ -4,10 +4,9 @@ This Wiki show you how to use React Native Turbolinks integrated with [React Nat
 
 ### Installation
 ```
-$ npm install react-native-image-picker@latest --save
-$ react-native link
+$ yarn add react-native-image-picker
+$ cd ios && pod install && cd .. # CocoaPods on iOS needs this extra step
 ```
-IMPORTANT NOTE: You'll need to perform some manual steps. See the [Readme](https://github.com/react-community/react-native-image-picker/blob/develop/README.md).
 
 ### Basic Usage
 
