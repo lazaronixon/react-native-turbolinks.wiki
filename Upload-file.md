@@ -22,14 +22,21 @@ $ cd ios && pod install && cd .. # CocoaPods on iOS needs this extra step
 
 ## Basic Usage
 
+### ApplicationController.rb
+```ruby
+class ApplicationController < ActionController::Base
+  skip_before_action :verify_authenticity_token
+end
+```
+
 ### React Native
 ```javascript
 import React, { Component } from 'react'
 import Turbolinks from 'react-native-turbolinks'
 import ImagePicker from 'react-native-image-picker';
 
-const BASE_URL            = 'http://192.168.1.104:3000'
-const ARTICLES_UPLOAD_URL = '/articles/upload/'
+const BASE_URL = 'http://192.168.1.104:3000'
+const ARTICLES_UPLOAD_REGEX = /articles\/(.*?)\/upload/
 
 export default class App extends Component {
 
@@ -40,7 +47,7 @@ export default class App extends Component {
   }
 
   handleVisit = (data) => {
-    if (data.path.startsWith(ARTICLES_UPLOAD_URL)) {
+    if (data.path.match(ARTICLES_UPLOAD_REGEX)) {
       this.handleUpload(data.path)
     } else {
       Turbolinks.visit({url: data.url, action: data.action})
@@ -48,15 +55,23 @@ export default class App extends Component {
   }
 
   handleUpload = (path) => {
-    let id = path.replace(ARTICLES_UPLOAD_URL, '')
-    let articleUrl =  `${BASE_URL}/articles/${id}`
-
-    ImagePicker.showImagePicker({}, (photo) => {
+    ImagePicker.showImagePicker({}, photo => {
       if (photo.uri) {
-        const data = new FormData()
-        data.append('article[photo]', { uri: photo.uri, type: photo.type, name: photo.fileName })
+        fetch(url(), { method: 'put', headers: headers(), body: body() }).then(res => Turbolinks.visit({url: res.url}))
 
-        fetch(articleUrl, { method: 'put', body: data }).then(res => { Turbolinks.visit({url: articleUrl}) })
+        function url() {
+          return `${BASE_URL}/articles/${path.match(ARTICLES_UPLOAD_REGEX)[1]}`
+        }
+
+        function headers() {
+          return new Headers({ 'Content-Type': 'multipart/form-data', 'Accept': 'application/json' })
+        }
+
+        function body() {
+          const data = new FormData()
+          data.append('article[photo]', { uri: photo.uri, type: photo.type, name: photo.fileName })
+          return data
+        }
       }
     });
   }
@@ -67,7 +82,6 @@ export default class App extends Component {
 
   render() { return null }
 }
-
 ```
 
 ### Rails
@@ -110,6 +124,3 @@ export default class App extends Component {
 - [How to upload photo/file in react-native](https://github.com/g6ling/React-Native-Tips/tree/master/How_to_upload_photo%2Cfile_in%20react-native)
 - [React Native Image Picker](https://github.com/react-community/react-native-image-picker)
 - [Active Storage Overview](http://edgeguides.rubyonrails.org/active_storage_overview.html)
-
-
-
