@@ -46,6 +46,14 @@ export default class App extends Component {
     alert(data.description)
   }
 
+  get availableActions() {
+    return {
+      1: { id: 1, title: 'Informação',   icon: this.infoIcon,    action: 'advance' },
+      2: { id: 2, title: 'Atualizar',    icon: this.refreshIcon, action: 'replace' },
+      3: { id: 3, title: 'Compartilhar', icon: this.shareIcon                      }
+    }
+  }
+
   render() { return null }
 }
 ```
