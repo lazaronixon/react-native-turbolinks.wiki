@@ -8,17 +8,8 @@ $ yarn add react-native-image-picker
 $ cd ios && pod install && cd .. # CocoaPods on iOS needs this extra step
 ```
 
-### IOS Permissions - Info.plist
-```xml
-<key>NSPhotoLibraryUsageDescription</key>
-<string>$(PRODUCT_NAME) would like access to your photo gallery</string>
-<key>NSCameraUsageDescription</key>
-<string>$(PRODUCT_NAME) would like to use your camera</string>
-<key>NSPhotoLibraryAddUsageDescription</key>
-<string>$(PRODUCT_NAME) would like to save photos to your photo gallery</string>
-<key>NSMicrophoneUsageDescription</key>
-<string>$(PRODUCT_NAME) would like to use your microphone (for videos)</string>
-```
+### Permissions
+[Configure Permissions](https://github.com/g6ling/React-Native-Tips/tree/master/How_to_upload_photo%2Cfile_in%20react-native#how-can-i-get-photo-from-gallery)
 
 ## Basic Usage
 
