@@ -57,16 +57,10 @@ export default class App extends Component {
 
     ImagePicker.showImagePicker(null, (photo) => {
       if (photo.uri) {
-        const header = new Headers({
-          'X-Requested-With': 'XMLHttpRequest',
-          'Accept': 'application/json'
-        })
-
         const data = new FormData()
         data.append('post[image]', { uri: photo.uri, type: photo.type, name: photo.fileName })
 
-        fetch(postsUrl, { method: 'put', headers: header, body: data })
-          .then(res => { Turbolinks.visit({url: postsUrl}) })
+        fetch(postsUrl, { method: 'put', body: data }).then(res => { Turbolinks.visit({url: postsUrl}) })
       }
     });
   }
@@ -80,12 +74,6 @@ export default class App extends Component {
 ## Rails
 
 ###
-```ruby
-class ApplicationController < ActionController::Base
-  protect_from_forgery unless: -> { request.format.json? }
-end
-```
-
 ```ruby
 class PostsController < ApplicationController
   before_action :set_post, only: [:show, :edit, :update, :destroy]
