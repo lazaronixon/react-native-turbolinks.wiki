@@ -20,151 +20,82 @@ $ cd ios && pod install && cd .. # CocoaPods on iOS needs this extra step
 <string>$(PRODUCT_NAME) would like to use your microphone (for videos)</string>
 ```
 
-### Basic Usage
+## Basic Usage
 
-## React Native
+### React Native
 ```javascript
 import React, { Component } from 'react'
 import Turbolinks from 'react-native-turbolinks'
+import ImagePicker from 'react-native-image-picker';
 
-const ImagePicker = require('react-native-image-picker')
-const postUploadPath = '/posts/upload/'
-const baseUrl = 'http://MYIP:3000'
+const BASE_URL            = 'http://192.168.1.104:3000'
+const ARTICLES_UPLOAD_URL = '/articles/upload/'
 
 export default class App extends Component {
 
   componentDidMount() {
     Turbolinks.addEventListener('turbolinksVisit', this.handleVisit)
     Turbolinks.addEventListener('turbolinksError', this.handleError)
-    Turbolinks.startSingleScreenApp({url: baseUrl})
+    Turbolinks.startSingleScreenApp({url: `${BASE_URL}/articles`})
   }
 
   handleVisit = (data) => {
-    if (data.path.startsWith(postUploadPath)) {
+    if (data.path.startsWith(ARTICLES_UPLOAD_URL)) {
       this.handleUpload(data.path)
     } else {
       Turbolinks.visit({url: data.url, action: data.action})
     }
   }
 
-  handleError = (data) => {
-    alert(data.description)
-  }
-
   handleUpload = (path) => {
-    let postId = path.replace(postUploadPath, '')
-    let postsUrl =  baseUrl + '/posts/' + postId
+    let id = path.replace(ARTICLES_UPLOAD_URL, '')
+    let articleUrl =  `${BASE_URL}/articles/${id}`
 
-    ImagePicker.showImagePicker(null, (photo) => {
+    ImagePicker.showImagePicker({}, (photo) => {
       if (photo.uri) {
         const data = new FormData()
-        data.append('post[image]', { uri: photo.uri, type: photo.type, name: photo.fileName })
+        data.append('article[photo]', { uri: photo.uri, type: photo.type, name: photo.fileName })
 
-        fetch(postsUrl, { method: 'put', body: data }).then(res => { Turbolinks.visit({url: postsUrl}) })
+        fetch(articleUrl, { method: 'put', body: data }).then(res => { Turbolinks.visit({url: articleUrl}) })
       }
     });
   }
 
-  render() {
-    return null
+  handleError = (data) => {
+    alert(data.description)
   }
+
+  render() { return null }
 }
+
 ```
 
-## Rails
+### Rails
 
-###
-```ruby
-class PostsController < ApplicationController
-  before_action :set_post, only: [:show, :edit, :update, :destroy]
-
-  def index
-    @posts = Post.all
-  end
-
-  def show
-  end
-
-  def new
-    @post = Post.new
-  end
-
-  def edit
-  end
-
-  def create
-    @post = Post.new(post_params)
-
-    respond_to do |format|
-      if @post.save
-        format.any(:html, :js) { redirect_to @post, notice: 'Post was successfully created.' }
-        format.json { render :show, status: :created, location: @post }
-      else
-        format.any(:html, :js) { render :new }
-        format.json { render json: @post.errors, status: :unprocessable_entity }
-      end
-    end
-  end
-
-  def update
-    respond_to do |format|
-      if @post.update(post_params)
-        format.any(:html, :js) { redirect_to @post, notice: 'Post was successfully updated.' }
-        format.json { render :show, status: :ok, location: @post }
-      else
-        format.any(:html, :js) { render :edit }
-        format.json { render json: @post.errors, status: :unprocessable_entity }
-      end
-    end
-  end
-
-  def destroy
-    @post.destroy
-    respond_to do |format|
-      format.any(:html, :js) { redirect_to posts_url, notice: 'Post was successfully destroyed.' }
-      format.json { head :no_content }
-    end
-  end
-
-  private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_post
-      @post = Post.find(params[:id])
-    end
-
-    # Never trust parameters from the scary internet, only allow the white list through.
-    def post_params
-      params.require(:post).permit(:title, :content, :image)
-    end
-
-end
-```
-
+#### views/articles/index.html.erb
 ```erb
-# views/posts/index.html.erb
-
 <p id="notice"><%= notice %></p>
 
-<h1>Posts</h1>
+<h1>Articles</h1>
 
 <table>
   <thead>
     <tr>
       <th>Title</th>
-      <th>Content</th>
+      <th>Text</th>
       <th colspan="4"></th>
     </tr>
   </thead>
 
   <tbody>
-    <% @posts.each do |post| %>
+    <% @articles.each do |article| %>
       <tr>
-        <td><%= post.title %></td>
-        <td><%= post.content %></td>
-        <td><%= link_to 'Show', post %></td>
-        <td><%= link_to 'Edit', edit_post_path(post) %></td>
-        <td><%= link_to 'Upload', "posts/upload/#{post.id}" %></td>
-        <td><%= link_to 'Destroy', post, method: :delete, data: { confirm: 'Are you sure?', remote: true } %></td>
+        <td><%= article.title %></td>
+        <td><%= article.text %></td>
+        <td><%= link_to 'Show', article %></td>
+        <td><%= link_to 'Edit', edit_article_path(article) %></td>
+        <td><%= link_to 'Upload', "articles/upload/#{article.id}" %></td>
+        <td><%= link_to 'Destroy', article, method: :delete, data: { confirm: 'Are you sure?', remote: true } %></td>
       </tr>
     <% end %>
   </tbody>
@@ -172,8 +103,7 @@ end
 
 <br>
 
-<%= link_to 'New Post', new_post_path %>
-<%= link_to 'Back', posts_path %>
+<%= link_to 'New Article', new_article_path %>
 ```
 
 ## Resources
