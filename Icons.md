@@ -1,9 +1,9 @@
 This Wiki show you how to use React Native Turbolinks integrated with [React Native Vector Icons](https://github.com/oblador/react-native-vector-icons).
 
-### Installation
+## Installation
 https://github.com/oblador/react-native-vector-icons#installation
 
-## Basic Usage
+### Basic Usage
 ```javascript
 import React, { Component } from 'react'
 import Turbolinks from 'react-native-turbolinks'
@@ -40,3 +40,6 @@ export default class App extends Component {
   }
 }
 ```
+
+## Resources
+[React Native Images](https://facebook.github.io/react-native/docs/images)
