@@ -33,7 +33,6 @@ export default class App extends Component {
 
   componentDidMount() {
     Turbolinks.addEventListener('turbolinksVisit', this.handleVisit)
-    Turbolinks.addEventListener('turbolinksError', this.handleError)
     Turbolinks.startSingleScreenApp({url: `${BASE_URL}/articles`})
   }
 
@@ -65,10 +64,6 @@ export default class App extends Component {
         }
       }
     });
-  }
-
-  handleError = (data) => {
-    alert(data.description)
   }
 
   render() { return null }
