@@ -24,7 +24,7 @@ end
 ```javascript
 import React, { Component } from 'react'
 import Turbolinks from 'react-native-turbolinks'
-import ImagePicker from 'react-native-image-picker';
+import ImagePicker from 'react-native-image-picker'
 
 const BASE_URL = 'http://192.168.1.104:3000'
 const ARTICLES_UPLOAD_REGEX = /articles\/(.*?)\/upload/
