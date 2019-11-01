@@ -39,9 +39,9 @@ end
 
 ### config/initializers/devise.rb
 ```ruby
-  config.warden do |manager|
-    manager.failure_app = CustomFailure
-  end
+config.warden do |manager|
+  manager.failure_app = CustomFailure
+end
 ```
 
 ### layouts/custom_failure.html.erb
