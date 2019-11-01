@@ -54,7 +54,7 @@ export default class App extends Component {
         }
 
         function headers() {
-          return new Headers({ 'Content-Type': 'multipart/form-data', 'Accept': 'application/json' })
+          return new Headers({ 'Accept': 'application/json' })
         }
 
         function body() {
