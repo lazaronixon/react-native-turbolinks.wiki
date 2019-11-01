@@ -27,7 +27,7 @@ class CustomFailure < Devise::FailureApp
 
     def mobile_http_auth
       self.status        = 401
-      self.content_type  = 'text/html'
+      self.content_type  = Mime::HTML
       self.response_body = ApplicationController.render('layouts/custom_failure', layout: false)
     end
 
