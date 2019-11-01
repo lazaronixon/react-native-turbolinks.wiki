@@ -46,7 +46,6 @@ end
 
 ### layouts/custom_failure.html.erb
 ```erb
-<!DOCTYPE html>
 <html>
   <head><%= javascript_include_tag 'turbolinks' %></head>
   <body></body>
