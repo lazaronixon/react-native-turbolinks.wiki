@@ -22,7 +22,7 @@ class CustomFailure < Devise::FailureApp
 
   private
     def mobile_http_auth?
-      is_navigational_format? && mobile?
+      is_navigational_format? && mobile_user_agent?
     end
 
     def mobile_http_auth
@@ -31,7 +31,7 @@ class CustomFailure < Devise::FailureApp
       self.response_body = ApplicationController.render('layouts/custom_failure', layout: false)
     end
 
-    def mobile?
+    def mobile_user_agent?
       request.user_agent =~ /MobileUserAgent/
     end
 end
