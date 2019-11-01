@@ -16,7 +16,7 @@ $ cd ios && pod install && cd .. # CocoaPods on iOS needs this extra step
 ### ApplicationController.rb
 ```ruby
 class ApplicationController < ActionController::Base
-  skip_before_action :verify_authenticity_token # Insecure you need provide another solution
+  skip_before_action :verify_authenticity_token # Insecure, you need provide another solution
 end
 ```
 
