@@ -7,7 +7,7 @@ https://github.com/oblador/react-native-vector-icons#installation
 ```javascript
 import React, { Component } from 'react'
 import Turbolinks from 'react-native-turbolinks'
-import Icon from 'react-native-vector-icons/FontAwesome'
+import Icon from 'react-native-vector-icons/Ionicons'
 
 export default class App extends Component {
 
