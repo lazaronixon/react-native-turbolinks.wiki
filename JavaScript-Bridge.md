@@ -96,3 +96,6 @@ const content = `
 
 export default content;
 ```
+
+## References
+- [Communicating between js and native](https://github.com/react-native-community/react-native-webview/blob/master/docs/Guide.md#communicating-between-js-and-native)
