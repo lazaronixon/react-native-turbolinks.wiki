@@ -110,4 +110,4 @@ export default class App extends Component {
 - [How to upload photo/file in react-native](https://github.com/g6ling/React-Native-Tips/tree/master/How_to_upload_photo%2Cfile_in%20react-native)
 - [React Native Image Picker](https://github.com/react-community/react-native-image-picker)
 - [Active Storage Overview](http://edgeguides.rubyonrails.org/active_storage_overview.html)
-- [Enable Webview upload](https://github.com/react-native-community/react-native-webview/blob/master/docs/Guide.md#add-support-for-file-upload)
+- [Add support for File Download](https://github.com/react-native-community/react-native-webview/blob/master/docs/Guide.md#add-support-for-file-upload)
