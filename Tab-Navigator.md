@@ -1,9 +1,9 @@
 This Wiki show you how to implement a simple TabBar app.
 
-### Look out!
+## Look out!
 React Native Turbolinks doesn't support multiple turbolinks webviews. What you can do is put a `<WebView/>` inside each TabNavigatorItem and intercept the click on links and execute a `Turbolinks.visit({url: this.clickedLinkUrl})`.
 
-### Install [react-native-tab-navigator](https://github.com/ptomasroos/react-native-tab-navigator)
+## Install [react-native-tab-navigator](https://github.com/ptomasroos/react-native-tab-navigator)
 ```
 $ yarn add react-native-tab-navigator
 ```
@@ -91,3 +91,6 @@ const styles = StyleSheet.create({
   }
 });
 ```
+
+## References
+- [Intercept click](https://github.com/react-native-community/react-native-webview/blob/master/docs/Guide.md#controlling-navigation-state-changes)
