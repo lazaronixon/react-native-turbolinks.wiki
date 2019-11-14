@@ -29,10 +29,10 @@ export default class ModalView extends Component {
 
 const styles = StyleSheet.create({
   navBarContainerStyle: {
-    borderBottomColor: '#aaaaaa',
-    borderBottomWidth: StyleSheet.hairlineWidth,
+    paddingTop: getStatusBarHeight(true),
     backgroundColor: '#fff',
-    paddingTop: getStatusBarHeight(true)
+    borderBottomColor: '#aaa',
+    borderBottomWidth: StyleSheet.hairlineWidth
   }
 })
 
