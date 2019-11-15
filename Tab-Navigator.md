@@ -30,8 +30,8 @@ export default class App extends Component {
 import React, {Component} from 'react'
 import {Platform, StyleSheet, Text, View, SafeAreaView} from 'react-native'
 import { WebView } from 'react-native-webview'
-import TabNavigator from 'react-native-tab-navigator'
 import Turbolinks from 'react-native-turbolinks'
+import TabNavigator from 'react-native-tab-navigator'
 
 const baseUrl = 'http://192.168.1.103:9292/'
 
