@@ -18,7 +18,7 @@ import Turbolinks from 'react-native-turbolinks'
 export default class App extends Component {
 
   componentDidMount() {
-    Turbolinks.startSingleScreenApp({component: "TabbedView"})
+    Turbolinks.startSingleScreenApp({title: "App", component: "TabbedView"})
   }
 
   render() { return null }
