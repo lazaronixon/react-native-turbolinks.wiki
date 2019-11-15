@@ -33,7 +33,7 @@ import { WebView } from 'react-native-webview'
 import Turbolinks from 'react-native-turbolinks'
 import TabNavigator from 'react-native-tab-navigator'
 
-const baseUrl = 'http://192.168.1.103:9292/'
+const baseUrl = 'http://MYIP:9292/'
 
 class Home extends Component {
   onLoadStart = (event) => {
