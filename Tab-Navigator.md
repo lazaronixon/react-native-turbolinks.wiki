@@ -104,6 +104,3 @@ const styles = StyleSheet.create({
   }
 });
 ```
-
-## References
-- [Controlling navigation state changes](https://github.com/react-native-community/react-native-webview/blob/master/docs/Guide.md#controlling-navigation-state-changes)
