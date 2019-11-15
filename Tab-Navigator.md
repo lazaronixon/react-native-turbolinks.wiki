@@ -1,7 +1,9 @@
 This Wiki show you how to implement a simple TabBar app.
 
 ## Look out!
-React Native Turbolinks doesn't support multiple turbolinks webviews. What you can do is put a `<WebView/>` inside each TabNavigatorItem and intercept the click on links and execute a `Turbolinks.visit({url: this.clickedLinkUrl})`.
+React Native Turbolinks doesn't support multiple turbolinks webviews. What you can do is put a `<WebView/>` inside each TabNavigatorItem and intercept the click on links and execute a `Turbolinks.visit({url: this.clickedLinkUrl})`. 
+
+To make intercept works you need disable turbolinks on links with `data-turbolinks="false"`.
 
 ## Install [react-native-tab-navigator](https://github.com/ptomasroos/react-native-tab-navigator)
 ```
@@ -25,18 +27,29 @@ export default class App extends Component {
 
 ## TabbedView.js
 ```javascript
-import React, {Component} from 'react';
-import {Platform, StyleSheet, Text, View} from 'react-native';
-import TabNavigator from 'react-native-tab-navigator';
+import React, {Component} from 'react'
+import {Platform, StyleSheet, Text, View, SafeAreaView} from 'react-native'
+import { WebView } from 'react-native-webview'
+import TabNavigator from 'react-native-tab-navigator'
+import Turbolinks from 'react-native-turbolinks'
+
+const baseUrl = 'http://192.168.1.103:9292/'
 
 class Home extends Component {
+  onLoadStart = (event) => {
+    if (event.nativeEvent.url != baseUrl) {
+      this.webview.stopLoading()
+      Turbolinks.visit({url: event.nativeEvent.url})
+    }
+  }
+
   render() {
     return (
-      <View style={styles.container}>
-        <Text style={styles.welcome}>
-          Home
-        </Text>
-      </View>
+      <SafeAreaView style={{flex: 1}}>
+        <WebView ref={webview => { this.webview = webview }}
+                 source={{uri: baseUrl}}
+                 onLoadStart={this.onLoadStart}/>
+      </SafeAreaView>
     )
   }
 }
