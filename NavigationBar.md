@@ -8,7 +8,7 @@ $ yarn add react-native-status-bar-height react-native-navbar
 ### ModalView
 ```javascript
 import React, { Component } from 'react'
-import { View, StyleSheet } from 'react-native'
+import { View, StyleSheet, Platform } from 'react-native'
 import { getStatusBarHeight } from 'react-native-status-bar-height';
 import Turbolinks from 'react-native-turbolinks'
 import NavigationBar from 'react-native-navbar'
@@ -32,7 +32,9 @@ const styles = StyleSheet.create({
     paddingTop: getStatusBarHeight(true),
     backgroundColor: '#fff',
     borderBottomColor: '#aaa',
-    borderBottomWidth: StyleSheet.hairlineWidth
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    justifyContent: 'center',
+    height: Platform.select({ android: 56, default: 44 + getStatusBarHeight(true) })
   }
 })
 
