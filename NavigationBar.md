@@ -9,7 +9,7 @@ $ yarn add react-native-status-bar-height react-native-navbar
 ```javascript
 import React, { Component } from 'react'
 import { View, StyleSheet, Platform } from 'react-native'
-import { getStatusBarHeight } from 'react-native-status-bar-height';
+import { getStatusBarHeight } from 'react-native-status-bar-height'
 import Turbolinks from 'react-native-turbolinks'
 import NavigationBar from 'react-native-navbar'
 
