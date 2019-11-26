@@ -44,11 +44,12 @@ import { WebView } from 'react-native-webview'
 import Turbolinks from 'react-native-turbolinks'
 
 const signInUrl = 'http://192.168.1.103:9292/users/sign_in'
+const signedUrl = 'http://192.168.1.103:9292/'
 
 export default class AuthenticationView extends Component {
 
   handleAuthentication = (event) => {
-    if (event.nativeEvent.url != signInUrl) {
+    if (event.nativeEvent.url == signedUrl) {
       this.webview.stopLoading()
 
       Turbolinks.dismiss().then(() => Turbolinks.reloadSession())
