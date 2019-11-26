@@ -101,8 +101,7 @@ export default class AuthenticationView extends Component {
     if (event.nativeEvent.url != signInUrl) {
       this.webview.stopLoading()
 
-      Turbolinks.dismiss()
-      setTimeout(() => Turbolinks.reloadSession(), 1000)
+      Turbolinks.dismiss().then(() => Turbolinks.reloadSession())
     }
   }
 
