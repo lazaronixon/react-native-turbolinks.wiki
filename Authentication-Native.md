@@ -48,10 +48,13 @@ const signedUrl = 'http://192.168.1.103:9292/'
 
 export default class AuthenticationView extends Component {
 
-  handleAuthentication = (event) => {
-    if (event.nativeEvent.url == signedUrl) {
-      this.webview.stopLoading()
+  componentDidMount() { this.authenticatedFlag = false }
 
+  handleAuthentication = (event) => {
+    if (event.nativeEvent.url == signedUrl && this.authenticatedFlag == false) {
+      this.authenticatedFlag = true
+
+      this.webview.stopLoading()
       Turbolinks.dismiss().then(() => Turbolinks.reloadSession())
     }
   }
