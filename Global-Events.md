@@ -49,7 +49,7 @@ export default class NumbersView extends Component {
     SingletonEventEmitter.removeListener('someEvent', this.helloWorld)
   }
 
-  helloWorld() {
+  helloWorld = () => {
     alert('Hello World')
   }
 
