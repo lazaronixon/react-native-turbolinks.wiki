@@ -17,7 +17,7 @@ export default class App extends Component {
   componentDidMount() {
     Turbolinks.addEventListener('turbolinksVisit', this.handleVisit)
     Turbolinks.addEventListener('turbolinksError', this.handleError)
-    Turbolinks.addEventListener('turbolinksTitlePress', () => { SingletonEventEmitter.emit('testEvent') })
+    Turbolinks.addEventListener('turbolinksTitlePress', () => { SingletonEventEmitter.emit('someEvent') })
     Turbolinks.startSingleScreenApp({url: 'http://MYIP:9292'})
   }
 
@@ -42,13 +42,15 @@ import SingletonEventEmitter from './../singleton-event-emitter'
 export default class NumbersView extends Component {
 
   componentDidMount() {
-    SingletonEventEmitter.addListener('testEvent', () => {
-        alert('ok')
-    })
+    SingletonEventEmitter.addListener('someEvent', this.helloWorld)
   }
 
   componentWillUnmount() {
-    SingletonEventEmitter.removeListener('testEvent')
+    SingletonEventEmitter.removeListener('someEvent', this.helloWorld)
+  }
+
+  helloWorld() {
+    alert('Hello World')
   }
 
   get dataSource() {
