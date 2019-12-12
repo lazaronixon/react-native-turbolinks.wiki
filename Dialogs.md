@@ -17,8 +17,8 @@ export default class App extends Component {
   componentDidMount() {
     Turbolinks.addEventListener('turbolinksVisit', this.handleVisit)
     Turbolinks.addEventListener('turbolinksError', this.handleError)
-    Turbolinks.addEventListener('turbolinksTitlePress', this.handleTitlePress)
-    Turbolinks.startSingleScreenApp({url: 'http://MYIP:9292'})
+    Turbolinks.addEventListener('turbolinksActionPress', this.handleActionPress)
+    Turbolinks.startSingleScreenApp({url: 'http://MYIP:9292', actions: [{id: 0, title: 'Page One'}] })
   }
 
   handleVisit = (data) => {
@@ -29,7 +29,7 @@ export default class App extends Component {
     alert(data.description)
   }
 
-  handleTitlePress = (data) => {
+  handleActionPress = (data) => {
     FormSheet.present({component: 'NumbersView', width: 280, height: 380})
   }
 
