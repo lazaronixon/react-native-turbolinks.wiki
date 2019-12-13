@@ -1,6 +1,6 @@
 This Wiki show you how to use React Native Turbolinks integrated with [React Native Image Picker](https://github.com/react-community/react-native-image-picker) to upload files to rails.
 
-![Example](https://github.com/lazaronixon/react-native-turbolinks/blob/master/Example/screenshots/upload_animation.gif)
+![Example](https://nixo-etc.s3-sa-east-1.amazonaws.com/upload_animation.gif)
 
 ### Installation
 ```
