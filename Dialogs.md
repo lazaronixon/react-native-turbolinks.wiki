@@ -22,7 +22,7 @@ export default class App extends Component {
   }
 
   handleVisit = (data) => {
-    Turbolinks.visit({url: data.url, action: data.action, title: 'Show Dialog ▼'})
+    Turbolinks.visit({url: data.url, action: data.action, visibleDropDown: true, title: 'Show Dialog'})
   }
 
   handleError = (data) => {
